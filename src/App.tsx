@@ -4,39 +4,39 @@ import { Sourozenec } from './components/Sourozenec'
 
 import { useState } from 'react'
 import { SettingsContext } from './context/settings-context'
-import type { SettingsStructure } from './context/settings-context'
+
+type SettingsData = {
+  currency: string;
+  theme: string;
+}
 
 function App() {
-  const [settings, setSettings] = useState<SettingsStructure>({
-      currency: 'CZK',
-      theme: 'light',
-    })
+  const [settings, setSettings] = useState<SettingsData>({
+    currency: 'CZK',
+    theme: 'light',
+  })
 
+  const setCurrency = (newCurrency: string) => {
+    setSettings({
+      ...settings,
+      currency: newCurrency,
+    })
+  }
+
+  const setTheme = (newTheme: string) => {
+    setSettings({
+      ...settings,
+      theme: newTheme,
+    })
+  }
 
   return (
     <>
-      <select onChange={(e) => {
-        setSettings({
-          ...settings,
-          currency: e.target.value,
-        })
+      <SettingsContext.Provider value={{
+        ...settings,
+        setCurrency,
+        setTheme,
       }}>
-        <option value="CZK">Kč</option>
-        <option value="USD">Dollar</option>
-        <option value="EUR">Euro</option>
-      </select>
-
-      <select onChange={(e) => {
-        setSettings({
-          ...settings,
-          theme: e.target.value,
-        })
-      }}>
-        <option value="light">Světloučký téma</option>
-        <option value="dark">Temnětemnoucí téma</option>
-      </select>
-
-      <SettingsContext.Provider value={settings}>
 
         <Rodic />
         <Sourozenec />
